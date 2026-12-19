@@ -1,6 +1,6 @@
 # Muse CLI Direct
 
-当前版本：v0.4.2（2026-12-09）——变更见 CHANGELOG.md。
+当前版本：v0.5.0（2026-12-19）——变更见 CHANGELOG.md。
 
 Muse 的技能不是软件，只是一份给 AI 读的 Markdown 说明书。装技能就是复制文件夹，不用装别人写的包，Muse 直接调命令行，一样能做，还少一层风险。
 
@@ -17,7 +17,7 @@ Muse 的技能不是软件，只是一份给 AI 读的 Markdown 说明书。装�
 
 ## 安装
 
-从本仓库的最新正式 Release（当前 v0.4.2）下载 `muse_cli_direct` 文件夹里的 `SKILL.md` 和 `skill.yaml`，保存到自己的自定义技能目录 `~/workspace/custom-skills/muse_cli_direct/`。不要用 main 分支、预发布或草稿版。
+从本仓库的最新正式 Release（当前 v0.5.0）下载 `muse_cli_direct` 文件夹里的 `SKILL.md` 和 `skill.yaml`，保存到自己的自定义技能目录 `~/workspace/custom-skills/muse_cli_direct/`。不要用 main 分支、预发布或草稿版。
 
 装完按 `SKILL.md` 里「首次安装验证」一节自检，全部通过才算装好。
 
