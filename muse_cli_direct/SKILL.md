@@ -1,6 +1,8 @@
 # Muse 命令行直做 · Muse CLI Direct
 
-版本：v0.5.0（2026-12-19）——变更见 CHANGELOG.md。
+版本：v0.6.0（2026-12-22）
+
+定位：本技能不重复 Muse 自带技能的操作教程，只保留触发条件、判断标准、证据要求，以及 Muse 没有的特色规则。查邮件、订酒店机票、购物比价、财务、文档、记忆、目标和网页抓取，优先调用 Muse 对应自带技能与连接器；本技能负责把结果按下面规矩验收。
 
 ## 核心原则
 
@@ -28,7 +30,7 @@
 
 ## 做事纪律
 
-- 来源：蒸馏自 obra/superpowers（计划、执行、核验）、DietrichGebert/ponytail（极简）、Karpathy 方法论（够用就好）、i-have-adhd（简洁输出）；思想转述，未复制原文。编程流程（git worktrees、TDD 全套、另派 reviewer）不吸，只取做事纪律。
+- 来源：蒸馏自 obra/superpowers（计划、执行、核验）、DietrichGebert/ponytail（极简）、Karpathy 方法论（够用就好）、i-have-adhd（简洁输出）、Chisiki1/muse-agent-operations-kit（门禁与退役）、Rick-newbit/memory-curator（记忆状态与归类）；思想转述，未复制原文。编程流程（git worktrees、TDD 全套、另派 reviewer）不吸，只取做事纪律。
 - 动手前先用一两句复述理解（你要的是什么、为什么），自己补的默认写明是“我的提议”，不是他已同意的。
 - 只问会改变结果的问题；不问的自己定，定完用一句话交代。
 - 多步任务先写短计划：目标一句，每步一个可检查的结果、一个验证方法，写清“怎样算做完、拿什么验”；编号，每步只写一个动作；做完自查有无漏需求。
@@ -51,6 +53,10 @@
 - 对外向人要信息或要决定时，先只定两件事——这封东西给谁、要回什么；问题按重要性排序、每问只问一件事、易误解的附一句“为什么问这个”；明确接受部分回答和“不知道”。
 
 - 所有结论都要实证：结果、截图、数据、原始来源，至少给一样能检验的；拿不到实证就明说未验证，不用“应该可以”顶替。
+- 门禁与退役（2026-12-20 起试运行，2027-01-03 复审是否保留）：多步、有后果或对外交付的任务，动手前写一行目标、最可能的错法、先核的原始证据、完成证据和不做什么；简单查询不走流程。型号、尺寸、价格、日期、标识符、联系人、权益和兼容性先核原始来源，查不到写未知。
+- 报完成必须有环境痕迹：文件读回、链接可开、接口回读、收据或对方回复。没有证据只能报进行中、待确认或失败；交付同时交代未完成项和未知项。发现错误后追改受影响的记忆、草稿、提醒和待办，并读回验证。
+- 第一次出错只记案例；同类错误重复或用户亲口纠正，才提出长期规则，能并入旧规则就不新增。新规则写清触发条件、具体动作、验收证据和复审日期，并写明替代、合并或退役了哪条旧规则。
+- 跟随每两周升级检查复审规则：继续用、改进、加强、合并、整理或退役。连续两个周期没触发、已被 Muse 自带能力覆盖，或只有仪式感没有拦错证据的，列为退役候选，不自动删除。试运行只看用户纠正、同类错误重复、无证据报完成和规则净增；拖慢日常或没拦住实际错误，就整段退役。
 
 ## 可选：Gemini 外援
 
@@ -66,6 +72,15 @@
 - Gemini 的回答只能作参考。Muse 必须核对来源、数字和结论；两边不一致时指出分歧，并以可验证证据为准。
 - 汇报时说明是否用了 Gemini、用了哪个模型、大概花了多少。没用就不用提。预付余额花完就停，不自动充值；是否续充由用户决定。
 
+Google API 实操规则：
+
+- 默认用 `gemini-4-neon`，难题才用 `gemini-4-carbon`。接口主机是 `generativelanguage.googleapis.com`，key 放在 `x-goog-api-key` 请求头，不放进网址。
+- 每个人单独一把 key，方便单独撤销。同一项目的 key 共用余额和限额；限额按项目算，不按 key 算。新 key 可能要等约 1 分钟才生效。
+- thinking token 也收费，并算进输出上限。输出上限不要设太小，否则可能只思考、没回答；简单任务降低 thinking 等级，不要靠压小输出上限省钱。
+- 报错先看状态码：401 查 key，402 是预付余额不足、不要重试，403 查权限和项目状态，404 查模型名，429 等一会儿再重试，500/503 可有限重试。不要无限重试，也不要把同一请求重复发送造成重复扣费。
+- 预付余额一般 12 个月过期、不可退；余额为零时，同一账单账户下的 key 会一起停。付费层内容不用于改进 Google 产品，但密码、证件、银行卡等敏感信息仍绝不发送。
+- 模型、价格、限额和接口规则会变。调用前以 Google 官方当前文档为准；不确定就先查，不凭记忆硬写。
+
 ## 查不到 ≠ 没有
 
 - 空结果、无结果、查不到，先区分两种情况再开口：是真的没有，还是这次没查成（限流、断网、权限、接口报错、返回为空）。
@@ -74,109 +89,52 @@
 
 - 教训（2026-12-04）：查 GitHub Release 时接口限流返回空，曾被误读为“没有 Release”，实际已有 v0.1.0。空响应不是证据。
 
-## 九个功能
+## 与 Muse 自带技能的分工
 
-### 重要邮件检查
+- 邮件、日历、目标、待办、记忆、文档、购物、财务、酒店、机票、行程、餐厅、网页搜索与抓取：先用 Muse 自带技能和已连接服务，不在本技能里重复写操作步骤。
+- 本技能只补充验收标准：原始来源、到手总价、截止日、等回音状态、证据、未知项和下一步。沉默不等于已处理；查不到不等于没有。
+- 对外分享前检查正文、附件和截图中的证件号、电话、地址、卡号等敏感信息；只改副本，保留原件。无法确认完整脱敏时标明待核项。
+- 发货、交付、付款和发布前逐项核对证据；没有单号、签收、收据、回信或读回结果，不报完成。
+- 财务与价格结论以原始单据和结账页为准；总数、差额和比率实际计算，不目测。
+- 记忆只保留一个权威落点；旧说法标明已过时、已停止、已完结或待核实。删除、批量迁移和改分类先列清单，等用户批准。
+- 发布前每个关键说法回原出处核对；没来源就不写。长文先拟读者会问的问题，只用正文回答，答不清处就是要改处。
 
-- 查 Gmail 和 Hotmail 当天的新邮件，跳过促销，只留需要回复的。
+### 年终复盘与明年押注
 
-- 只交付摘要与建议的下一步，不因执行邮件检查而发送回复或改变邮件状态。
+- 来源：方法思想蒸馏自易效能年终体系（回馈分析、八大关注、目标筛选）与德鲁克回馈分析法，思想转述，未复制原文，不使用其专有名词与仪式流程。2026-12-22 加入。
+- 触发：用户说「年终总结」「明年计划」「梦想板」「今年过得怎么样」时使用；每年 12 月可主动提一次，用户不接就不追。平时不启用。
+- 先拉证据，再谈感受。动手前先汇总这一年的真实记录：日历与行程、重要邮件、目标与跟踪项的完成情况、财务大项、健康数据（如已连接）。没有证据的领域写「无记录」，不凭记忆打分、不编成就。
+- 反思只回答三问，每问都要指到证据：年初预期与实际差在哪；今年做得最好的事共同用了什么优势；最耗能的事是能力、习惯还是方向问题。结论写成可复用的判断，不写流水账。
+- 八个领域当防偏科清单逐项过：健康、家庭、事业、财富、效能、社交、休闲、学习。每项只写两句——今年的证据、明年推进的一件事。没证据就跳过，不凑满八格。
+- 目标先列全再筛选：把明年想做的事全部列出（不必凑数），按「做着快乐、是我的优势、对别人有意义」三条筛，核心目标最多 5 个并排序。筛不掉的义务型事项（健康、家庭、财务维护）进单独的维护清单，写明频率，不假装搁置。
+- 其余目标明确搁置：逐条写「明年不做」和复审时间（默认下一年复盘时），防止它们偷偷回来占时间。用户中途想捡回搁置项，先问它要挤掉哪个核心目标。
+- 落地只走 Muse 原生能力：每个核心目标建为 Goals 页目标，写明做成时是什么样、下一步具体动作、时间预算；设季度检查提醒，检查时对照证据报进展，不报感觉。维护清单进跟踪项或定时提醒。
+- 梦想板可选：核心目标定稿后才做，用图片生成或 Space 做成一页图（手机屏保或打印版）；目标没定不先出图，图不代替季度检查。
+- 两种时长：简版约 30 分钟，只做证据汇总、三问反思和核心目标筛选；全版约 90 分钟，加八领域逐项和搁置清单。默认先提简版。
+- 复盘产出存一份文件并写入记忆要点：今年的优势判断、明年核心目标、维护清单、搁置清单。明年复盘时先读这份文件对照，不从零开始。
+- 护栏：不替用户定人生方向，只给证据和筛选结果，押注由用户拍板；健康与财务领域只汇总记录和提醒就医/咨询路径，不下诊断、不给投资结论；涉及家人的评价先分清事实与感受，不写进对外材料。
 
-- 每天 08:30 出早报：查 Gmail 和 Hotmail 当天的新邮件，总结需要知道的（跳过促销），再按截止日核对在跟的线程；无变化不打扰。
+### 对话状态检测
 
-- 查邮件时留意航空公司与酒店集团的会员信息：看到会员号、里程/积分余额与到期日就记下来，号码只存单独文件、不写进记忆正文；积分快到期时提醒用户。
+- 触发：用户说「状态检测」「测一下」「你降智了吗」「上下文还剩多少」或「要不要开新对话」时使用。
 
-- 用户导入行程、机票信息时，对照已记的常旅客号码，结合航司联盟与积分到期情况，分析这次积分放哪家最划算，给单一首选加理由。
+- 先查真实数据：优先读取当前会话状态，报告上下文已用 Token、总窗口、占用率，以及距离自动压缩线还剩多少。工具给的是估算值就标明估算；查不到就写未知，不猜轮数、不编占用率。
 
-- 住酒店时，提醒用户要不要给酒店写信/发邮件，附上会员号与等级或提特殊要求；只给建议和草稿，发送前须用户点头。
+- 再查实际表现：只看有证据的问题，包括用户刚纠正过什么、同一错误是否重复、前后说法是否矛盾、已确认指令是否被忘、多个话题是否串线、未完成事项是否被漏掉。没有证据就不写「状态下降」。
 
-- 示例配置（按自己情况改）：双邮箱、每 10 分钟巡查一次、只在当地 09:00–21:30 发简报；去重靠水位文件——每次查先读水位，只报水位之后的新邮件，报完更新水位；水位超过 24 小时未更新时，提醒用户检查巡查链路。
+- 分开判断：上下文占用高，不等于回答已经变差；占用低，也可能答错。结论必须同时说明占用情况和实际错误证据，不能只凭百分比下判断。
 
-### 每周复盘
+- 只给三档结论，不打 0～100 分：
 
-- 列出本周待办、截止日和等回音的线程，逐项核对最新状态。
+  1. **继续**：占用未接近压缩线，近期没有重复错误或明显串线。
+  2. **继续但收束**：话题较多或已有单次错误；先完成当前事项，不再展开新话题，关键结论交付前复核。
+  3. **整理交接并开新对话**：接近压缩线且仍有复杂未完成事项，或同一错误纠正后仍重复，或多条任务已经互相干扰。
 
-- 沉默当作未确认，不要因为对方没回就断定已处理。
+- 输出固定为五项：结论、真实占用、错误证据、建议、未知项。先给结论，数字加粗；没有错误证据时明确写「未发现」。
 
-- 截止日已过但状态未确认时，如实写状态未知。
+- 只有结论为第三档，或用户明确要求时，才生成交接摘要。摘要开头写日期时间，并声明「写时为真、动手前先核对最新状态」；只写当前目标、已完成、待办、已确认决定、重要文件或来源、历史错误与纠正、下一步。先脱敏，不抄证件号、密码、卡号和无关私人信息。
 
-- 用三段式：先清（收件箱清零、超两分钟的事变下一步行动、不做）、再对现（待办清单、上周日历漏的承诺、下周日历准备、等回音清单、每个项目恰好一个下一步行动）、最后想新（someday/maybe 激活或删掉）；以一个具名下一步行动收尾，限时 60–90 分钟，断档后用短版无负罪感重启。
-
-- 只列有证据的交付，不估“省了多少时间/多少钱”；无据的数字宁可不写。
-- 攒技能改进点时，每条记“出现过几次＋哪次会话的证据”；同一问题重复出现两次以上才写进正式规则，单次教训只记不入规则。
-
-### 对外分享先脱敏
-
-- 检查正文、附件和截图中的可见敏感信息，包括身份证号、电话、地址和卡号。
-
-- 只在副本中删除或遮盖敏感信息，保留原件。无法确认完整脱敏时，标明待核项；分享须有当前操作的明确授权。
-
-- 只举类别，不在正文里写真实号码。
-
-### 发货和交付前核验
-
-- 按清单逐项核对，不凭记忆说已经发了。
-
-- 每一项都要有证据，例如快递单号、签收记录或回信原文。
-
-- 对不上的地方先标出来，再问用户。
-
-### 财务对账
-
-- 把发票、收据和银行流水三方对上，差额标出来。
-
-- 先算到手总价，再给购买或付款结论。
-
-- 金额、日期和商家名称以原始单据为准。
-
-- 算数要算不要目测：总数、比率、差额用脚本或表格从行数据算出，再用第二种独立口径复核一次；报单一段只报该段自己的数，分子分母覆盖同一已结束窗口，窗口未结束的样本算待定不算失败。
-
-- 归因只是方向不是真相：不同平台报的转化数加总必然超过真实数，判断只认去重后的真实总数，模型结论当提示不当裁决。
-
-### 历史价检查
-
-- 查历史价、现价和到手总价，判断现在是不是高点。
-
-- 报价要验到结账页或原始来源，半路结论标为未核实。
-
-- 报错时公开更正，不要悄悄改掉。
-
-### 记忆整理
-
-- 默认列出过期、冲突和重复记录及建议处理方式，交付待处理清单。仅在用户已明确授权相应条目和操作后写入或删除。
-
-- 建议更正时，注明原说法及拟更正内容。
-
-- 不把证件号码、密码和卡号写进记忆。
-
-- 记人名时中文名、英文名、昵称一起记；容易混淆时（重名、关键联系人）再问出生年月日（至少到年份），礼貌问用户要不要详细添加，不回应就不再问。
-
-- 收集这些信息时告诉用户：只保存在本机，不会发到别处。
-
-- 写信或邮件时默认只写英文姓名，不写昵称、生日、中文名、血型这些，除非用户明确要求。
-
-- 记人名时如需核对，先礼貌问用户能不能查一下通讯录；用户同意后才查，不同意或不回应就不再问。
-
-- 查到同一个人（名字、电话或邮箱能对上）就把通讯录里的信息同步记进这个人的人名档案；有多个疑似的先让用户确认是哪一个，不猜；查不到就只记用户给的。
-
-- 通讯录只在本地查，不发到别处。
-- 写交接/备忘给下一轮（或别人）时，开头写日期时间并声明“写时为真、动手前先核对最新状态”；已归档的内容不重复抄，只给路径；先脱敏再写。
-
-### 发布前核实
-
-- 每个说法回原出处核对一次，没来源就不写。
-
-- 网址、仓库名和邀请码不要直接放进公开发布的内容。
-
-- 发布前再通读一遍全文，确认没有敏感信息。
-
-- 长文/重要信函加一道读者测试：先拟 5–10 个读者真实会问的问题，只拿正文回答，答错或含糊处就是要改的地方；再查哪里含糊、默认读者已知什么、前后是否矛盾。
-
-- 精读核验用主张—证据台账：把材料拆成主张、理由、证据、数据、例子、假设、反方、局限；例子不悄悄升格为普遍证据；数据保留单位、时间、对象、基线与来源；每条重要主张记证据、位置、置信度（作者立场/源内事实/合理推断/未核实四档，不编数字置信度）；提取不全就停掉依赖缺失部分的主张。
-- 查证有争议的说法时，把“原件”（邮件原文、官方页面、合同）和“假设”分开记；先写下“什么证据能最快证伪当前判断”，先做这个验证再深入；建立在未验证锚点上的推论不再展开。
-- 对外重要发信/发布前，把结论写成一句话，把“材料＋验收标准”剥离推理过程交给 fresh 上下文的一方复核（可用 subagent），只问“找出问题”不问“好不好”；复核意见逐条分类（有效可改／有效但接受代价／误判）而不是照单全收；最多复核三轮。
-- 查一个说法：独立来源数定信心——1 个低、2 个中、3 个及以上才高；同一内容多处转载只算一个独立来源；有冲突的主张最高只给中，冲突未解决要写明；搜不到、打不开记“未查到/无法核实”，绝不写成“没有/不存在”。
-- 查资料默认最多 6 次搜索＋6 次打开，够了就停；同一查询无新证据不重复跑，换角度/时间窗/来源类型再查，仍无结果就停手并报缺口。
+- 不做仪表盘，不声称能测量模型智力，不自动切换对话，不删除原对话。状态检测只提供证据和建议，是否开新对话由用户决定。
 
 ### 会员权益自动匹配
 
@@ -274,34 +232,12 @@
 - 防御性写作改正向叙事（2026-12-14 用户批准加入）：AI 爱先自证清白——“不是……而是……”、预先反驳没人提的质疑、给每个主张套免责。改法是直接正向陈述主张和理由，只保留读者真会误会的那一个对比（与上文“和空气辩论”同一病根，这条是命名和改法）。排比、对比句式成簇出现同理：是模型惯性，不是修辞需要。
 - 结尾落到一件小事（2026-12-14 用户批准加入）：不喊口号不升华，结尾给读者看完马上能做的一件具体小事；冷收尾管“想通了”，这条补“做点什么”，社媒长文尤其适用。给两个版本时一克制一干脆，用户选。
 
-## 抓网页
+## 抓网页与查资料
 
-- 来源：蒸馏自 Scrapling 技能（Cedriccmh 中文版，方法转述）；Muse 自带的 browser.search/browser.open 读不了 Cloudflare、渲染不了 JS 的 SPA、做不了批量登录后爬取，这节补的是抓取方法。库本身是 pip 工具，用时再装，不预装；技能包不装。
-- 升级路线：每次只用够得着的最小手段——已有 HTML 只解析（Selector，无网络请求）→ 静态页用 HTTP（Fetcher，最快）→ 需登录（HTTP 表单）用 FetcherSession（保持 cookie）→ 遇 Cloudflare/WAF 用 StealthyFetcher（Camoufox 浏览器）→ SPA（React/Vue）用 DynamicFetcher（Playwright 渲染）→ 多页爬取用 Spider。不确定先用 Fetcher 试，403/空内容再升级到 StealthyFetcher。
-- 简单抽取优先 CLI quick path，默认加 `--ai-targeted`；复杂登录、多页流程、结构化字段或复用代码再写 Python 脚本。
-- 安全先行：每次抓取前先查授权、robots.txt 和 ToS；只抓有权访问或明确授权的内容，不绕 paywall、验证码、登录限制；大规模爬取前先查 robots.txt/ToS，降低并发、加 delay；Spider 场景优先 `robots_txt_obey = True`。
-- 输出先清洗：给 LLM 的网页内容默认先清洗、限域或结构化；CLI 输出默认用 `--ai-targeted`。
-- Cookie 只存本地：真实 cookie/token 只写本地文件、不提交，且必须先获用户授权；公司/私有站点经验只记本地 overlay，不写公共记录。
-- 坑点：超时单位不一样——HTTP 按秒（timeout=30），浏览器按毫秒（timeout=60000）；`pip install scrapling` 只装解析器，fetchers 要另装（`pip install "scrapling[fetchers]"`），浏览器还要 `scrapling install` 下载 Camoufox/Playwright；有 uv.lock 或 pyproject 含 [tool.uv] 优先用 uv，否则 pip。
-- 沉淀经验（每次抓取后必做）：新通用站点类型去敏感化后记下来；私有站点/登录态细节只记本地 overlay；检查有没有新的 cookie 或站点模式要保存、属于哪边。
-- 查资料：多源交叉（来源：蒸馏自 mvanhorn/last30days-skill，思想转述，未复制原文；浏览器登录态/cookie 复用的路径丢掉，只读公开来源）：查新东西先定时间窗（如近 30 天），只报窗内的证据，旧帖旧闻不算新证据；同一说法至少两个独立来源对上才报，单源的标明“单源”。
-- 社媒信号只当线索不当证据：Reddit 帖按点赞/评论排优先级、YouTube 按原话转录取证、X/小红书/B 站只读公开帖、不登录、不导 cookie；引用原话要附链接和日期，翻译注明是翻译。
-- 某平台没出结果时只说“该平台这次没查到”，并写明是没结果还是限流/未登录/没配好，不说“上面没有”。
-
-## 首次安装验证
-
-- 从 GitHub 仓库 `Q20396/muse-cli-direct` 的最新正式 Release（当前 v0.5.0）下载 `muse_cli_direct` 文件夹里的 `SKILL.md` 和 `skill.yaml`，不要用 main 分支、预发布或草稿版。
-
-- 保存到自定义技能目录 `~/workspace/custom-skills/muse_cli_direct/`，两个文件都要。
-
-- 装完按这张表自检，全部通过才算装好：
-
-  1. 读回 `SKILL.md`，确认顶部版本行是当前 Release 标签。
-  2. 说出 8 个功能的名字，确认与 SKILL.md 一致。
-  3. 用虚构资料试一次：邮件筛选、脱敏副本、记忆待处理清单。
-  4. 确认安装过程没用 `--dangerously-skip-permissions`，没装任何别人写的代码包。
-
-- 首次安装方式以本节为准；自动加载及真实连接器尚未验证。
+- 先用 Muse 自带搜索、网页读取和浏览器任务。只有自带工具读不了、需要批量结构化抓取，且用户授权时，才考虑额外抓取工具。
+- 抓取前查授权、robots.txt 和服务条款；不绕付费墙、验证码和登录限制。Cookie 和令牌只存本地，不提交、不外发。
+- 查新信息先定时间窗；同一说法至少两个独立来源对上才报，单源标明“单源”。社媒只当线索，不当证据。
+- 某平台没结果，只说该平台这次没查到，并写明是无结果、限流、未登录还是没配好。
 
 ## 改版前验证
 
@@ -321,7 +257,7 @@
 ## 每两周检查升级
 
 - 用户在 Muse 中设置每两周任务后，每两周只读查询官方仓库 `Q20396/muse-cli-direct` 的正式 GitHub Release，读 Release 标签和 changelog，并与本地 `skill.yaml` 里的 `version` 字段比较。忽略预发布、Draft PR、分支提交及草稿 Release。
-- 每次检查升级前，先对照 Muse 自带的技能和能力：如果发现冲突，或者 Muse 已经完善、升级了相关技能，就精简或删除 GitHub 上重复的文字或功能，只留 Muse 没有的规矩和流程。用户已明确授权（2026-12-07）：发现重复时直接删掉，不用每次再问，只保留 Muse 自己的技能。
+- 每次检查升级前，先对照 Muse 自带的技能和能力：如果发现冲突，或者 Muse 已经完善、升级了相关技能，就精简或删除 GitHub 上重复的文字或功能，只留 Muse 没有的规矩和流程。用户已明确授权（2026-12-07）：发现重复时直接删掉，不用每次再问，只保留 Muse 自己的技能。删除前先逐项细比（2026-12-22 用户重申）：触发条件、判断标准、证据要求、落地方式四项都与 Muse 自带相同才算重复；只是沾边或 Muse 只覆盖执行层、本技能留的是判断层的，不删。对比结论留一句话记录，删了什么、为什么删。
 - 当前版本和正式发布均可核实时，没有新版就保持安静。有新版时，只提醒一次，列出版本、主要变化和发布链接，询问用户是否升级。
 - 版本或来源无法确认时保留待核状态，不猜测已安装版本，也不提出未经核实的升级。
 - 用户明确同意后，再按当前工作区支持的方式备份现有版本，并用指定正式版本更新。读回核对文件成功后才记录新版本，失败则保留备份并报告结果。
@@ -337,96 +273,14 @@
 
 - 技能包省的是写提示词的功夫，不是能力，能力本来就在命令行里。
 
-## 外部技能推荐清单
+## 外部技能推荐
 
-- 只推荐、不代装：客户一句话指令命中某条触发词时，才推荐客户装对应的外部技能来更好解决问题；客户自己按仓库自带安装文档操作。
-- 准入：只收 2026-12-07 已调研名单里的仓库，且 GitHub 核实 ≥20,000 星（星数与核实日期见各条，核实日期 2026-12-09）。名单外的不推。
-- 冲突规则：Muse 自带技能已覆盖同一能力的，直接删除推荐（见下方“已删除”）；每两周检查升级前重对一次，发现冲突就删。
-- 清单里不写人名、邮箱、电话、地址、邀请码、生日。
+- 只推荐、不代装。先查隐藏指令、账号风险、推广邀请码和与 Muse 自带能力的重复；已覆盖的直接删除推荐。
+- 详细清单放在 `references/external-skills.md`，只在用户需求命中触发词时读取，不常驻上下文。
+- 带 `--dangerously-skip-permissions`、教导出登录 Cookie、自动对外发消息、满篇邀请码的技能不装。
 
-### 推荐
+## 安装与升级验证
 
-- **morluto/rea**——493,627 星（2026-12-09 核实）。逆向工程工具集：从 App 行为到原生二进制都能拆。触发词：中文“帮我逆向这个 App”“这个 APK 是干什么的”“分析一下这个二进制/安装包”“这个软件内部是怎么实现的”；英文 "reverse engineer this app", "what does this APK do", "analyze this binary", "how does this app work under the hood"。安装：https://github.com/morluto/rea ，按仓库自带安装文档操作。
-
-- **mattpocock/skills**——342,826 星（2026-12-09 核实）。TypeScript 工程师的实战技能集。触发词：中文“用 TypeScript 写……”“帮我写个 React 组件”“TypeScript 类型报错怎么修”“这段 TypeScript 代码怎么写更地道”；英文 "help me write this in TypeScript", "write a React component", "fix this TypeScript error", "idiomatic TypeScript for…". 安装：https://github.com/mattpocock/skills ，按仓库自带安装文档操作。
-
-- **obra/superpowers**——335,000 星（2026-12-09 核实）。Agent 软件开发方法论：头脑风暴、TDD 全套、git worktrees、另派 reviewer 的子代理开发流。注意：计划、执行、核验的做事纪律本技能已蒸馏，只在客户要“整套编程流程”（TDD、worktrees、reviewer）时推荐。触发词：中文“按 TDD 给我写……，先写测试再实现”“用 worktree 并行改几个功能”“派个 reviewer 审一下代码”“先跟我头脑风暴一下这个功能”；英文 "do this TDD-style", "use git worktrees", "have a reviewer subagent check my code", "brainstorm this feature with me". 安装：https://github.com/obra/superpowers ，按仓库自带安装文档操作。
-
-- **affaan-m/ECC**——319,458 星（2026-12-09 核实）。Agent 效能优化套装：技能、直觉、记忆、安全、研究优先的开发流程，面向编程助手。触发词：中文“让我的编程助手少犯错、更稳”“AI 写代码总跑偏怎么办”“给编程助手加记忆和检查流程”；英文 "make my coding agent more reliable", "my AI assistant keeps making mistakes", "add memory and guardrails to my coding agent". 安装：https://github.com/affaan-m/ECC ，按仓库自带安装文档操作。
-
-- **multica-ai/andrej-karpathy-skills**——239,462 星（2026-12-09 核实）。单份 CLAUDE.md，照公开总结的 LLM 写代码坑点给编程助手立规矩。注意：“够用就好”的方法论本技能已蒸馏，只在客户要“整份文件直接套用”时推荐。触发词：中文“AI 写代码老犯低级错误”“给我的编程助手立一套规矩”“按那篇 LLM 写代码坑点总结来写”；英文 "my AI keeps making rookie coding mistakes", "give my coding agent a set of rules", "use that LLM coding pitfalls guide". 安装：https://github.com/multica-ai/andrej-karpathy-skills ，按仓库自带安装文档操作。
-
-- **DietrichGebert/ponytail**——207,229 星（2026-12-09 核实）。极简编程：让 AI 像最懒的高级工程师一样思考，不写就不写。注意：极简做事纪律本技能已蒸馏，只在客户要“套用到写代码上、治过度设计”时推荐。触发词：中文“AI 给我写了一堆用不上的代码”“别过度设计，够用就行”“这个功能能不能别写那么多”；英文 "the AI over-engineered this", "keep it minimal, don't write code I didn't ask for", "stop adding features I didn't request". 安装：https://github.com/DietrichGebert/ponytail ，按仓库自带安装文档操作。
-
-- **nextlevelbuilder/ui-ux-pro-max-skill**——161,141 星（2026-12-09 核实）。给 AI 的 UI/UX 设计智能，做专业级界面设计。触发词：中文“帮我设计一下这个页面，看着高级一点”“这个界面太丑了，重新设计”“做个好看的落地页”；英文 "design this page to look professional", "redesign this UI to look premium", "make a beautiful landing page". 安装：https://github.com/nextlevelbuilder/ui-ux-pro-max-skill ，按仓库自带安装文档操作。
-
-- **Graphify-Labs/graphify**——158,597 星（2026-12-09 核实）。把代码库（含文档、SQL、配置、PDF）变成可查询的知识图谱。触发词：中文“帮我理清这个代码库的结构”“这个功能在代码库的哪里实现”“给我讲讲这个项目是怎么组织的”；英文 "map out this codebase", "where is this feature implemented in the codebase", "explain how this project is structured". 安装：https://github.com/Graphify-Labs/graphify ，按仓库自带安装文档操作。
-
-- **garrytan/gstack**——142,928 星（2026-12-09 核实）。让 AI 写的代码可信：代码评审、QA、危险命令拦截、带证据的 PR。触发词：中文“帮我审一下 AI 写的这段代码靠不靠谱”“提交前帮我 QA 一下”“别让 AI 乱删我的文件”；英文 "review this AI-written code", "QA this before I merge", "stop the AI from running destructive commands". 安装：https://github.com/garrytan/gstack ，按仓库自带安装文档操作。
-
-- **Leonxlnx/taste-skill**——127,148 星（2026-12-09 核实）。给编程助手加审美：艺术指导、参考图、浏览器实查，拒绝千篇一律的 AI 页面。注意：copy-tells 等设计审美方法论本技能已蒸馏（见“网页设计去 AI 味”），只在客户要“原版整套设计审美技能”时推荐。触发词：中文“给我装那个让 AI 做页面有审美的技能”“我要 taste-skill 原版整套”；英文 "install the taste skill", "I want the full taste-skill". 安装：https://github.com/Leonxlnx/taste-skill ，按仓库自带安装文档操作。
-
-- **JuliusBrussee/caveman**——125,626 星（2026-12-09 核实）。省 token 的编程助手技能：回答更短、工具输出更小，原文都可找回。触发词：中文“回答太长了，省点 token”“让 AI 说话简短点，别啰嗦”“工具输出太多了，能不能精简”；英文 "use fewer tokens", "keep answers short", "trim the tool output". 安装：https://github.com/JuliusBrussee/caveman ，按仓库自带安装文档操作。
-
-- **addyosmani/agent-skills**——123,548 星（2026-12-09 核实）。生产级工程技能集，给 AI 编程助手用的。触发词：中文“按生产级标准写代码”“别写玩具代码，要能上线的”“给我一套专业的编程技能”；英文 "write production-grade code", "give my coding agent professional engineering skills". 安装：https://github.com/addyosmani/agent-skills ，按仓库自带安装文档操作。
-
-- **tt-a1i/archify**——106,276 星（2026-12-09 核实）。把想法、方案或代码库变成可交互的架构图或一页纸答案，10 种图型、架构诊断。触发词：中文“给这个系统画个架构图”“帮我看看这个架构有什么问题”“把这个方案画成图讲清楚”；英文 "draw an architecture diagram for this system", "review this architecture", "turn this plan into a diagram". 安装：https://github.com/tt-a1i/archify ，按仓库自带安装文档操作。
-
-- **heygen-com/hyperframes**——97,525 星（2026-12-09 核实）。开源 AI 视频编辑器：剪自己的素材，或用代码写 HTML 渲染成 MP4 做视频。注意：视频提示词两条手艺本技能已蒸馏（见“视频提示词手艺”），只在客户要“原版整套 AI 视频编辑器”时推荐。触发词：中文“给我装 hyperframes 原版”“我要那个能剪视频、做视频的技能整套”；英文 "install hyperframes", "I want the full AI video editor skill". 安装：https://github.com/heygen-com/hyperframes ，按仓库自带安装文档操作。
-
-- **OpenMontageInc/OpenMontage**——86,390 星（2026-12-09 核实）。开源 agentic 制片系统：12 条制片流水线、100+ 工具，把 AI 编程助手变成完整视频制作组。注意：“有喜欢的参考片先拆它”本技能已蒸馏，只在客户要“原版整套 agentic 制片系统”时推荐。触发词：中文“给我装 OpenMontage 原版”“我要一整套 AI 制片系统”；英文 "install OpenMontage", "I want the full agentic video production system". 安装：https://github.com/OpenMontageInc/OpenMontage ，按仓库自带安装文档操作。
-
-- **cloudflare/security-audit-skill**——83,353 星（2026-12-09 核实）。多阶段代码安全审计，结论可独立验证、机器可读。触发词：中文“帮我审计一下这段代码有没有安全漏洞”“做个安全审计，看看有没有问题”；英文 "audit this code for security vulnerabilities", "run a security audit on this codebase". 安装：https://github.com/cloudflare/security-audit-skill ，按仓库自带安装文档操作。
-
-- **mvanhorn/last30days-skill**——82,363 星（2026-12-09 核实）。跨 Reddit、X、YouTube、TikTok 等 15+ 来源的社媒搜索技能，查一个话题近期的新动态。注意：“查资料：多源交叉”本技能已蒸馏（见“抓网页”），只在客户要“原版社媒全源搜索技能”时推荐。触发词：中文“给我装 last30days 原版”“我要那个能搜 Reddit、X、YouTube 的技能”；英文 "install the last30days skill", "I want the full social search skill". 安装：https://github.com/mvanhorn/last30days-skill ，按仓库自带安装文档操作。
-
-- **cathrynlavery/diagram-design**——80,769 星（2026-12-09 核实）。编辑级图表设计：54 种图型，自包含 HTML+SVG，不用 Mermaid 糊弄。注意：“图表只画值得画的”本技能已蒸馏，只在客户要“原版 54 种图型全套”时推荐。触发词：中文“给我装 diagram-design 原版”“我要那套 54 种图表的设计技能”；英文 "install diagram-design", "I want the full 54 diagram types skill". 安装：https://github.com/cathrynlavery/diagram-design ，按仓库自带安装文档操作。
-
-- **blader/humanizer**——78,390 星（2026-12-09 核实）。去掉文字里的 AI 味，让文字像人写的。注意：写东西去 AI 味的方法论本技能已蒸馏（见“写东西去 AI 味”），只在客户要“原版整套去 AI 味技能”时推荐。触发词：中文“给我装 humanizer 原版”“我要那个去 AI 味的技能整套”；英文 "install humanizer", "I want the full humanizer skill". 安装：https://github.com/blader/humanizer ，按仓库自带安装文档操作。
-
-- **Nutlope/hallmark**——68,604 星（2026-12-09 核实）。反 AI 味设计技能，拒绝千篇一律的 AI 页面。注意：设计禁令等方法论本技能已蒸馏（见“网页设计去 AI 味”），只在客户要“原版整套 anti-AI-slop 设计技能”时推荐。触发词：中文“给我装 hallmark 原版”“我要那个反 AI 味设计的技能整套”；英文 "install hallmark", "I want the full anti-AI-slop design skill". 安装：https://github.com/Nutlope/hallmark ，按仓库自带安装文档操作。
-
-- **ayghri/i-have-adhd**——65,532 星（2026-12-09 核实）。不让编程助手把答案埋在一堆话里，输出直接、好读。触发词：中文“回答别绕弯子，直接给结论”“输出太啰嗦了，精简一点”“别把答案藏在最后”；英文 "stop burying the answer", "get to the point", "make the output concise and scannable". 安装：https://github.com/ayghri/i-have-adhd ，按仓库自带安装文档操作。
-
-- **coreyhaines31/marketingskills**——65,216 星（2026-12-09 核实）。营销技能：转化率优化、文案、SEO、数据分析、增长工程。注意：文案去 AI 味的方法论本技能已蒸馏（见“写东西去 AI 味”），只在客户要“原版整套营销技能”（落地页、邮件序列、SEO 等）时推荐。触发词：中文“给我装 marketingskills 原版”“我要一整套营销文案技能”；英文 "install marketingskills", "I want the full marketing skills set". 安装：https://github.com/coreyhaines31/marketingskills ，按仓库自带安装文档操作。
-
-- **emilkowalski/skills**——63,782 星（2026-12-09 核实）。设计师与工程师的技能集，含动效品味。注意：learn-taste 动效方法论本技能已蒸馏（见“网页设计去 AI 味”），只在客户要“原版整套设计师技能”时推荐。触发词：中文“给我装 emilkowalski 的技能原版”“我要那套设计师动效技能”；英文 "install emilkowalski's skills", "I want the full designer skills set". 安装：https://github.com/emilkowalski/skills ，按仓库自带安装文档操作。
-
-- **Imbad0202/academic-research-skills**——60,084 星（2026-12-09 核实）。学术研究全流程：调研→写作→评审→修改→定稿。触发词：中文“帮我写篇学术论文”“做个文献综述”“按学术规范写这篇文章”；英文 "help me write an academic paper", "do a literature review", "academic writing, research to final draft". 安装：https://github.com/Imbad0202/academic-research-skills ，按仓库自带安装文档操作。
-
-- **K-Dense-AI/scientific-agent-skills**——59,978 星（2026-12-09 核实）。把 AI 助手变成 AI 科学家：177 个验证过的科研技能、100+ 科学数据库。触发词：中文“帮我做科研”“分析一下这批实验数据”“查一下这个领域的科学数据库”；英文 "help me with scientific research", "analyze this experimental data", "search scientific databases". 安装：https://github.com/K-Dense-AI/scientific-agent-skills ，按仓库自带安装文档操作。
-
-- **obsidianmd/obsidian-skills**——57,380 星（2026-12-09 核实）。教 AI 助手用 Obsidian 和 Markdown、Bases、JSON Canvas 等开放格式。触发词：中文“帮我整理 Obsidian 笔记”“用 Obsidian 帮我记东西”“把我的笔记整理成 Obsidian 库”；英文 "organize my Obsidian notes", "help me use Obsidian", "manage my notes in Obsidian". 安装：https://github.com/obsidianmd/obsidian-skills ，按仓库自带安装文档操作。
-
-- **wshobson/agents**——43,353 星（2026-12-09 核实）。插件、Agent、技能与命令大合集，一份 Markdown 多处适配（Claude Code、Codex、Cursor 等）。注意：avoid-ai-writing 本技能已蒸馏（见“写东西去 AI 味”），只在客户要“原版整套 agents/命令集”时推荐。触发词：中文“给我装 wshobson 的 agents 原版”“我要那套全的 Agent 命令集”；英文 "install wshobson's agents", "I want the full agents and commands collection". 安装：https://github.com/wshobson/agents ，按仓库自带安装文档操作。
-
-- **vercel-labs/skills**——42,851 星（2026-12-09 核实）。装技能的工具（npx skills），不是技能内容本身：帮客户发现和安装外部技能。触发词：中文“这些技能怎么装”“有没有装技能的工具”“帮我找找还有什么技能能装”；英文 "how do I install these skills", "is there a tool to install skills", "help me discover skills to install". 安装：https://github.com/vercel-labs/skills ，按仓库自带安装文档操作。
-
-- **Donchitos/Claude-Code-Game-Studios**——42,609 星（2026-12-09 核实）。把编程助手变成完整游戏开发工作室：49 个 Agent、75 个工作流技能，按真实工作室层级协作。触发词：中文“帮我做个游戏”“从零做个小游戏”“给我搭个游戏开发工作室”；英文 "help me build a game", "make a game from scratch", "turn my agent into a game dev studio". 安装：https://github.com/Donchitos/Claude-Code-Game-Studios ，按仓库自带安装文档操作。
-
-- **alchaincyf/nuwa-skill**——40,014 星（2026-12-09 核实）。蒸馏任何人的思维方式：心智模型、决策启发式、表达 DNA。注意：“改版前验证/蒸馏检查清单”本技能已蒸馏，只在客户要“原版整套思维方式蒸馏技能”时推荐。触发词：中文“给我装 nuwa-skill 原版”“我要那个能蒸馏别人思维方式的技能”；英文 "install nuwa-skill", "I want the full distill-how-anyone-thinks skill". 安装：https://github.com/alchaincyf/nuwa-skill ，按仓库自带安装文档操作。
-
-- **elementalsouls/Claude-BugHunter**——36,708 星（2026-12-09 核实）。找 bug 与外部红队技能包：85 个技能、16 条命令、681 个已披露报告模式，覆盖 24 类核心漏洞。触发词：中文“帮我找找这段代码的 bug”“看看有没有漏洞”“做一次漏洞挖掘”；英文 "hunt for bugs in this code", "find vulnerabilities", "do a bug hunt". 安装：https://github.com/elementalsouls/Claude-BugHunter ，按仓库自带安装文档操作。
-
-- **alirezarezvani/claude-skills**——31,074 星（2026-12-09 核实）。410 个 Claude Code 技能、Agent 与插件大合集（120+ Agent、410+ 技能），覆盖多家编程助手。触发词：中文“给我装一套全的编程技能包”“有没有那种几百个技能的大合集”；英文 "install a complete coding skills bundle", "give me the big 400+ skills collection". 安装：https://github.com/alirezarezvani/claude-skills ，按仓库自带安装文档操作。
-
-- **lemomo-ai/lemo-opuscar**——27,115 星（2026-12-09 核实）。99 种电影风格工具箱：每种风格是一个风格提示词加一段纯代码生成的演示片，不用视频模型。触发词：中文“帮我做个电影感的视频”“换个电影风格”“给我 99 种电影风格里挑一个”；英文 "make a cinematic video", "apply a film style", "give me film styles to choose from". 安装：https://github.com/lemomo-ai/lemo-opuscar ，按仓库自带安装文档操作。
-
-### 已删除（Muse 自带技能已覆盖或 Muse 上不可用，不推荐）
-
-- **anthropics/skills**（205,884 星，2026-12-09 核实）——删除：其 docx/pdf/pptx/xlsx 文档技能与 Muse 自带 documents 技能重复；frontend-design、skill-creator 的方法论本技能已蒸馏。
-- **anthropics/claude-plugins-official**（49,437 星，2026-12-09 核实）——删除：Claude Code 插件市场机制（/plugin marketplace），Muse 上装不了；300+ 插件多为编程/企业/厂商集成向。
-- **Parallel MCP**——删除：与 Muse 自带 browser.search / browser.open 重复。
-- **SEO Audit**——删除：2026-12-07 评估已否决。
-
-### 永不推荐（红旗）
-
-- **Egonex-AI/Understand-Anything**——README 藏有针对 AI agent 的 HTML 注释嵌入指令。
-- **zhaoxuya520/reverse-skill**——含 EDR 绕过、漏洞利用内容。
-- **mukul975/Anthropic-Cybersecurity-Skills**——红队 C2/钓鱼模拟，且是冒充 Anthropic 之名的社区项目，与 Anthropic 无关。
-
-## Available connectors
-
-- Use `muse.connector_search` to find connectors and `muse.skill_search` to find related skills. 连接器列表不写死在这里，写死了会过时。
-
-- 优先复用已连接且获准使用的工具。缺少连接器或权限时，说明具体缺口及哪些步骤可先完成。
+- 从 `Q20396/muse-cli-direct` 最新正式 Release 安装，不用草稿或预发布版。
+- 装完读回版本、核心章节和 references 文件；用虚构资料试一次邮件筛选、脱敏和记忆清单。
+- 每两周只读检查正式 Release；有新版只提醒一次，用户同意后再备份和升级，读回成功才算完成。
