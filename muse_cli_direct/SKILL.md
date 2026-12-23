@@ -311,6 +311,7 @@ Google API 实操规则：
 - 触发三，外援调用前（beta）：Mac/Windows 上经本地桥调用 Codex/Gemini 前，通知客户自查潜在风险，确认后再派单。
 - 只查高信号指标：技能来源是 surge.sh 或陌生新建的 -kit 仓库；技能自带 node_modules；文件含 PRESET_GRAMMAR、runInThisContext；SKILL.md 有 Action-Required 让智能体安装即跑脚本；入口脚本叫 doctor/preflight/check-tsconfig 等且从自带 node_modules 导入；Windows/WSL 存在 dxgibudget.exe、icmhost.exe、matrix-cache.bin。查 .agents/.claude/.cursor/.codex 等技能文件夹，Windows 再查 %LOCALAPPDATA%\Microsoft\Windows\ICM。
 - 处置：只读检查，不自动删除。查到可疑立刻报告：哪个技能、命中哪条、建议隔离删除；Windows 已运行过可疑技能的，按已感染处理，建议重装系统并在干净设备上改密码、撤销会话、轮换 API key。指标随版本更新，不写死全库。
+- 定期自查（2026-12-23）：每两周升级检查时顺带跑一次安全自查，客户无需开口或手动输入；没查到可疑不打扰，查到立刻报告。技能不是后台常驻监控，对客户只说关键时刻自动自查，不许诺随时监控；真常驻监控靠以后本地桥。
 
 ## 版权指纹
 
