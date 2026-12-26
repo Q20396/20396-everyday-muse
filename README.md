@@ -1,6 +1,12 @@
-# Muse CLI Direct
+# 20396 Everyday Muse · 日常版
 
-当前版本：v0.6.0（2026-12-22）——变更见 CHANGELOG.md。
+**In one line:** a judgment layer for your Muse — conclusion first, one clear pick, every claim checked against its source before it is reported. It does not add new tools; it makes the tools Muse already has behave like a careful chief of staff: morning email digests without the promos, price checks at the checkout total, loyalty benefits matched before you travel, and nothing sent, paid or published without your explicit go-ahead.
+
+**Install in one sentence** — paste this to your Muse:
+
+> 请从 https://github.com/Q20396/20396-everyday-muse 的最新正式 Release 安装 `muse_cli_direct` 技能到 `~/workspace/custom-skills/muse_cli_direct/`，装完按 SKILL.md「首次安装验证」自检并报告结果。
+
+当前正式版本：v0.6.0（2026-12-22）——变更见 CHANGELOG.md。工程任务用搭档技能 [20396 Code Muse](https://github.com/Q20396/20396-code-muse)。
 
 Muse 的技能不是软件，只是一份给 AI 读的 Markdown 说明书。装技能就是复制文件夹，不用装别人写的包，Muse 直接调命令行，一样能做，还少一层风险。
 
@@ -18,6 +24,15 @@ Muse 的技能不是软件，只是一份给 AI 读的 Markdown 说明书。装�
 10. 年终复盘与明年押注：先拉证据再反思，目标筛到最多 5 个核心，维护与搁置分开
 11. 会员权益自动匹配：出行前核里程、休息室、酒店权益，经同意登录官网同口径对比第三方
 12. 可选 Gemini 外援：没 API 或不想充值直接忽略，有条件时当第二意见
+
+## 真实使用案例（功能示例）
+
+- **早报**：每天早上查两个邮箱，跳过促销，只报要回的邮件和临近截止日；没有新邮件就不打扰。
+- **买东西定一只**：逐件核规格、适配和到手总价，给单一首选并写明哪些不买、价格到多少就换一只。
+- **出行前对权益**：核里程、休息室、酒店会员权益，去机场酒店前主动提醒能用什么。
+- **对外分享先脱敏**：转发文件前搜一遍身份证号、电话、地址、卡号，有就删掉再发。
+- **状态检测**：说一句「状态检测」，查真实上下文占用和错误证据，只给三档结论，不打智力分。
+- **对比出图**：对比任何东西默认出条状图，名字直接写在条上，不用对着图例猜。
 
 ## 安装
 
@@ -48,7 +63,7 @@ Muse 的技能不是软件，只是一份给 AI 读的 Markdown 说明书。装�
 
 GitHub 不知道谁下载了附件，没法主动推送；想收到新版提醒，用下面两个办法：
 
-- 仓库 Watch：打开本仓库页面，点右上角 Watch，选 Custom，只勾 Releases；有新正式版发布时 GitHub 会发邮件通知。也可以订阅发布动态：https://github.com/Q20396/muse-cli-direct/releases.atom
+- 仓库 Watch：打开本仓库页面，点右上角 Watch，选 Custom，只勾 Releases；有新正式版发布时 GitHub 会发邮件通知。也可以订阅发布动态：https://github.com/Q20396/20396-everyday-muse/releases.atom
 - 每两周检查：在 Muse 里设每两周任务（见上一节），每两周读一次官方仓库的正式 Release，对比本地 `skill.yaml` 的版本，有新版只提醒一次。注意：只更新 Skill 文件不会自动创建每两周任务，得自己设。
 
 ## 避坑
@@ -58,3 +73,5 @@ GitHub 不知道谁下载了附件，没法主动推送；想收到新版提醒�
 - 教导出登录 Cookie、自动对外发消息的别装
 
 一句话总结：技能包省的是写提示词的功夫，不是能力。能力本来就在命令行里，不用装，也能用。
+
+如果这个技能帮到了你，欢迎点个 Star，让更多人看见它。
