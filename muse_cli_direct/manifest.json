@@ -26,6 +26,7 @@
     "references/magazines-2026.md",
     "references/x4pro-crosspoint.md",
     "references/e1002-esphome.md",
-    "references/yeshi-2027.md"
+    "references/yeshi-2027.md",
+    "tools/scale-test.py"
   ]
 }
