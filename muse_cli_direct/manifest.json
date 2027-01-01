@@ -1,0 +1,31 @@
+{
+  "name": "muse_cli_direct",
+  "version": "v0.7.1-beta",
+  "required": [
+    "SKILL.md",
+    "skill.yaml",
+    "START-HERE.md",
+    "VERSION",
+    "manifest.json",
+    "references/product.md",
+    "references/operations.md",
+    "references/travel-member.md",
+    "references/formatting.md",
+    "references/security-indicators.md",
+    "references/low-frequency.md",
+    "references/design.md",
+    "references/writing.md",
+    "references/external-skills.md",
+    "templates/project-resume.md",
+    "templates/inbox-triage.md",
+    "templates/support-report.md",
+    "examples/first-five-minutes.md"
+  ],
+  "optional": [
+    "references/external-workers.md",
+    "references/magazines-2026.md",
+    "references/x4pro-crosspoint.md",
+    "references/e1002-esphome.md",
+    "references/yeshi-2027.md"
+  ]
+}

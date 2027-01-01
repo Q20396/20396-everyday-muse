@@ -6,7 +6,7 @@
 
 > 请从 https://github.com/Q20396/20396-everyday-muse 的最新正式 Release 安装 `muse_cli_direct` 技能到 `~/workspace/custom-skills/muse_cli_direct/`，装完按 SKILL.md「首次安装验证」自检并报告结果。
 
-当前正式版本：v0.6.0（2026-12-22）——变更见 CHANGELOG.md。工程任务用搭档技能 [20396 Code Muse](https://github.com/Q20396/20396-code-muse)。
+当前正式版本：v0.6.0（2026-12-22）；main 正在试运行 v0.7.1-beta 产品层升级，未发正式 Release——变更见 CHANGELOG.md。工程任务用搭档技能 [20396 Code Muse](https://github.com/Q20396/20396-code-muse)。
 
 ## 30 秒演示
 
@@ -48,9 +48,9 @@ Muse 的技能不是软件，只是一份给 AI 读的 Markdown 说明书。装�
 
 ## 安装
 
-从本仓库的最新正式 Release（当前 v0.6.0）下载 `muse_cli_direct` 文件夹里的 `SKILL.md`、`skill.yaml` 和 `references/external-skills.md`，保存到自己的自定义技能目录 `~/workspace/custom-skills/muse_cli_direct/`（references 子目录一并保留）。不要用预发布或草稿版。
+从本仓库的最新正式 Release 下载完整 `muse_cli_direct` 文件夹，保存到自己的自定义技能目录 `~/workspace/custom-skills/muse_cli_direct/`，保留 `START-HERE.md`、`VERSION`、`manifest.json`、`references/`、`templates/` 和 `examples/`。不要用预发布或草稿版；明确试 beta 时按 manifest 核必需文件。
 
-装完按 `SKILL.md` 里「首次安装验证」一节自检，全部通过才算装好。
+装完先读 `START-HERE.md` 五分钟完成一件真事，再按 `SKILL.md`「安装验证」和 manifest 自检，全部通过才算装好。
 
 ## 装完先改这几处
 
