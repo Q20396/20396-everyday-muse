@@ -6,7 +6,7 @@
 
 > 请从 https://github.com/Q20396/20396-everyday-muse 的最新正式 Release 安装 `muse_cli_direct` 技能到 `~/workspace/custom-skills/muse_cli_direct/`，装完按 SKILL.md「首次安装验证」自检并报告结果。
 
-当前正式版本：v0.6.0（2026-12-22）；main 正在试运行 v0.7.1-beta 产品层升级，未发正式 Release——变更见 CHANGELOG.md。工程任务用搭档技能 [20396 Code Muse](https://github.com/Q20396/20396-code-muse)。
+当前正式版本：v0.6.0（2026-12-22）；main 试运行 v0.7.1-beta 产品层升级，已发 Pre-release（未设 latest，正式版仍 v0.6.0）——变更见 CHANGELOG.md。工程任务用搭档技能 [20396 Code Muse](https://github.com/Q20396/20396-code-muse)。
 
 ## 30 秒演示
 
