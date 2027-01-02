@@ -27,6 +27,7 @@
     "references/x4pro-crosspoint.md",
     "references/e1002-esphome.md",
     "references/yeshi-2027.md",
-    "tools/scale-test.py"
+    "tools/scale-test.py",
+    "tools/blind-test.py"
   ]
 }
